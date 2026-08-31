@@ -1,0 +1,748 @@
+/* ==========================================================================
+   학습지 만들어 킹 👑 - 스타일시트 (style.css)
+   하늘색 파스텔 톤 + 귀여운 UI + 완벽한 A4 2페이지 인쇄 레이아웃
+   ========================================================================== */
+
+:root {
+  /* 귀여운 하늘색 파스텔 컬러 팔레트 */
+  --bg-soft-blue: #f0f8ff;
+  --sky-100: #e0f2fe;
+  --sky-200: #bae6fd;
+  --sky-300: #7dd3fc;
+  --sky-400: #38bdf8;
+  --sky-500: #0ea5e9;
+  --sky-600: #0284c7;
+  --sky-700: #0369a1;
+  --sky-900: #0c4a6e;
+
+  /* 포인트 컬러 */
+  --accent-yellow: #fef08a;
+  --accent-coral: #fda4af;
+  --accent-pink: #f472b6;
+  --accent-red: #e11d48;
+
+  /* 텍스트 & 중립 컬러 */
+  --text-main: #1e293b;
+  --text-muted: #64748b;
+  --card-bg: #ffffff;
+  --border-color: #cbd5e1;
+  --sheet-border: #334155;
+
+  /* 폰트 */
+  --font-base: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-cute: 'Dongle', sans-serif;
+
+  /* 규격 */
+  --a4-width: 210mm;
+  --a4-height: 297mm;
+}
+
+/* 기본 리셋 */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-base);
+  background-color: var(--bg-soft-blue);
+  color: var(--text-main);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ==========================================================================
+   1. 웹 화면 상단 헤더 & 컨트롤 패널
+   ========================================================================== */
+.app-header {
+  background: linear-gradient(135deg, #0284c7 0%, #38bdf8 100%);
+  color: white;
+  padding: 1.2rem 1rem;
+  box-shadow: 0 4px 15px rgba(2, 132, 199, 0.2);
+}
+
+.header-container {
+  max-width: 1000px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.logo-area {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.logo-icon {
+  font-size: 2.5rem;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+  width: 54px;
+  height: 54px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.logo-title {
+  font-size: 1.6rem;
+  font-weight: 900;
+  letter-spacing: -0.5px;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+}
+
+.logo-desc {
+  font-size: 0.88rem;
+  opacity: 0.92;
+  font-weight: 500;
+}
+
+.header-badge {
+  background: rgba(255, 255, 255, 0.25);
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  backdrop-filter: blur(4px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+/* 메인 컨테이너 */
+.main-container {
+  max-width: 1000px;
+  margin: 1.5rem auto;
+  padding: 0 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* 마스코트 말풍선 */
+.assistant-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.assistant-avatar {
+  font-size: 2.2rem;
+  background: white;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 10px rgba(14, 165, 233, 0.25);
+  border: 2px solid var(--sky-300);
+  flex-shrink: 0;
+}
+
+.assistant-content {
+  position: relative;
+  flex: 1;
+}
+
+.assistant-bubble {
+  background: white;
+  border: 2px solid var(--sky-300);
+  border-radius: 18px;
+  padding: 0.9rem 1.3rem;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--sky-900);
+  box-shadow: 0 4px 12px rgba(14, 165, 233, 0.12);
+  line-height: 1.6;
+}
+
+.bubble-triangle {
+  position: absolute;
+  left: -8px;
+  top: 16px;
+  width: 0;
+  height: 0;
+  border-top: 8px solid transparent;
+  border-bottom: 8px solid transparent;
+  border-right: 8px solid var(--sky-300);
+}
+
+/* 입력 컨트롤 박스 */
+.generator-box {
+  background: white;
+  border-radius: 20px;
+  padding: 1.5rem;
+  box-shadow: 0 6px 20px rgba(14, 165, 233, 0.15);
+  border: 1px solid var(--sky-200);
+}
+
+.input-row {
+  margin-bottom: 1.2rem;
+}
+
+.input-group label {
+  display: block;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--sky-900);
+  margin-bottom: 0.5rem;
+}
+
+.input-wrapper {
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.input-wrapper input {
+  flex: 1;
+  min-width: 220px;
+  padding: 0.85rem 1.2rem;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--sky-900);
+  background: #f8fafc;
+  border: 2px solid var(--sky-300);
+  border-radius: 14px;
+  outline: none;
+  transition: all 0.2s ease;
+}
+
+.input-wrapper input:focus {
+  border-color: var(--sky-600);
+  background: white;
+  box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.25);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--sky-500) 0%, var(--sky-600) 100%);
+  color: white;
+  border: none;
+  padding: 0.85rem 1.5rem;
+  font-size: 1.05rem;
+  font-weight: 800;
+  border-radius: 14px;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(2, 132, 199, 0.3);
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(2, 132, 199, 0.4);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+/* 퀵 프리셋 태그 */
+.preset-section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-bottom: 1.2rem;
+  padding: 0.8rem;
+  background: var(--sky-100);
+  border-radius: 14px;
+}
+
+.preset-title {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--sky-900);
+}
+
+.preset-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.preset-btn {
+  background: white;
+  border: 1px solid var(--sky-300);
+  color: var(--sky-700);
+  padding: 0.4rem 0.8rem;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.preset-btn:hover {
+  background: var(--sky-200);
+  color: var(--sky-900);
+  transform: translateY(-1px);
+}
+
+.preset-btn.active {
+  background: var(--sky-600);
+  color: white;
+  border-color: var(--sky-600);
+}
+
+/* 추가 세부 설정 바 */
+.settings-bar {
+  display: flex;
+  gap: 1.2rem;
+  flex-wrap: wrap;
+  padding-top: 0.8rem;
+  border-top: 1px dashed var(--sky-200);
+}
+
+.setting-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.setting-item input {
+  padding: 0.4rem 0.7rem;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  font-size: 0.88rem;
+  color: var(--text-main);
+  background: #f8fafc;
+}
+
+.setting-item input:focus {
+  border-color: var(--sky-500);
+  background: white;
+  outline: none;
+}
+
+/* 액션 툴바 */
+.action-toolbar {
+  display: flex;
+  gap: 0.8rem;
+  flex-wrap: wrap;
+}
+
+.btn-action {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.85rem 1.4rem;
+  border-radius: 16px;
+  border: none;
+  font-size: 0.98rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-family: inherit;
+}
+
+.btn-print {
+  flex: 2;
+  min-width: 260px;
+  background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+  color: white;
+  box-shadow: 0 4px 15px rgba(2, 132, 199, 0.35);
+  text-align: left;
+}
+
+.btn-print .action-icon {
+  font-size: 1.8rem;
+}
+
+.btn-print div {
+  display: flex;
+  flex-direction: column;
+}
+
+.btn-print small {
+  opacity: 0.88;
+  font-size: 0.78rem;
+}
+
+.btn-print:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(2, 132, 199, 0.45);
+}
+
+.btn-secondary {
+  flex: 1;
+  min-width: 170px;
+  background: white;
+  color: var(--sky-700);
+  border: 2px solid var(--sky-400);
+  font-weight: 700;
+}
+
+.btn-secondary:hover {
+  background: var(--sky-100);
+  color: var(--sky-900);
+}
+
+.btn-toggle {
+  flex: 1;
+  min-width: 170px;
+  background: #fdf2f8;
+  color: #db2777;
+  border: 2px solid #fbcfe8;
+  font-weight: 700;
+}
+
+.btn-toggle:hover {
+  background: #fce7f3;
+}
+
+.btn-toggle.active {
+  background: #db2777;
+  color: white;
+  border-color: #db2777;
+}
+
+/* 인쇄 팁 박스 */
+.print-guide-box {
+  background: #eff6ff;
+  border-left: 4px solid var(--sky-500);
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  color: #1e40af;
+}
+
+/* ==========================================================================
+   2. A4 학습지 워크시트 (화면 렌더링 & 인쇄 공통 베이스)
+   ========================================================================== */
+.worksheet-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+  margin-top: 1rem;
+}
+
+.a4-page {
+  width: var(--a4-width);
+  min-height: var(--a4-height);
+  background: white;
+  padding: 12mm 15mm;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+  border-radius: 4px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-sizing: border-box;
+}
+
+/* 상단 헤더 영역 */
+.sheet-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  border-bottom: 2px solid #1e293b;
+  padding-bottom: 7mm;
+  margin-bottom: 4mm;
+}
+
+.sheet-title-box {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.sheet-badge {
+  font-size: 11px;
+  font-weight: 700;
+  color: #0284c7;
+  letter-spacing: 0.5px;
+}
+
+.sheet-title {
+  font-size: 23px;
+  font-weight: 900;
+  color: #0f172a;
+  letter-spacing: -0.5px;
+}
+
+/* 학생 정보 기입 표 */
+.info-table {
+  border-collapse: collapse;
+  text-align: center;
+  font-size: 12px;
+}
+
+.info-table th, .info-table td {
+  border: 1px solid #64748b;
+  padding: 4px 10px;
+  height: 24px;
+}
+
+.info-table .th-label {
+  background-color: #f1f5f9;
+  font-weight: 700;
+  color: #334155;
+  width: 55px;
+}
+
+.info-table .td-val {
+  min-width: 100px;
+  color: #334155;
+  font-weight: 500;
+}
+
+.info-table .score-cell {
+  width: 70px;
+  vertical-align: bottom;
+  text-align: right;
+  padding-right: 6px;
+  padding-bottom: 3px;
+}
+
+.score-line {
+  font-size: 13px;
+  font-weight: 700;
+  color: #64748b;
+}
+
+/* 2페이지 정답지 헤더 커스텀 */
+.answer-header {
+  border-bottom: 2px solid #dc2626;
+}
+
+.answer-badge {
+  color: #dc2626;
+}
+
+.answer-summary-box {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 3px;
+}
+
+.ans-meta {
+  font-size: 12px;
+  font-weight: 700;
+  color: #dc2626;
+  background: #fee2e2;
+  padding: 2px 8px;
+  border-radius: 4px;
+}
+
+.ans-date {
+  font-size: 11px;
+  color: #64748b;
+}
+
+/* ==========================================================================
+   3. 20문제 2열 10행 레이아웃
+   ========================================================================== */
+.problems-grid {
+  display: flex;
+  justify-content: space-between;
+  flex: 1;
+  margin-top: 2mm;
+  margin-bottom: 2mm;
+  gap: 10mm;
+}
+
+.problem-column {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.column-divider {
+  width: 1px;
+  background: repeating-linear-gradient(
+    to bottom,
+    #cbd5e1,
+    #cbd5e1 5px,
+    transparent 5px,
+    transparent 10px
+  );
+}
+
+/* 개별 문제 카드 */
+.problem-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 7px 8px;
+  min-height: 22mm;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.problem-card:last-child {
+  border-bottom: none;
+}
+
+.p-number {
+  font-size: 15px;
+  font-weight: 900;
+  color: #334155;
+  width: 32px;
+  flex-shrink: 0;
+}
+
+.p-formula {
+  flex: 1;
+  font-size: 19px;
+  font-weight: 700;
+  color: #0f172a;
+  letter-spacing: 1px;
+  font-family: 'Noto Sans KR', sans-serif;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.p-answer-space {
+  width: 58px;
+  height: 26px;
+  border-bottom: 1.5px solid #475569;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: 6px;
+}
+
+/* 2페이지 정답지 스타일 */
+.answer-grid .problem-card {
+  border-bottom: 1px dashed #fca5a5;
+}
+
+.ans-text-highlight {
+  font-size: 18px;
+  font-weight: 900;
+  color: #dc2626;
+  font-family: 'Noto Sans KR', sans-serif;
+}
+
+/* 하단 푸터 */
+.sheet-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid #cbd5e1;
+  padding-top: 3mm;
+  font-size: 11px;
+  color: #64748b;
+}
+
+.footer-encourage {
+  font-weight: 600;
+}
+
+.footer-page {
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   4. A4 2페이지 인쇄 전용 CSS (@media print)
+   ========================================================================== */
+@page {
+  size: A4 portrait;
+  margin: 10mm 12mm;
+}
+
+@media print {
+  /* 비인쇄 컨트롤 요소 모두 숨김 */
+  .no-print {
+    display: none !important;
+  }
+
+  body {
+    background: white !important;
+    color: black !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .main-container {
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .worksheet-wrapper {
+    gap: 0 !important;
+    margin: 0 !important;
+    display: block !important;
+  }
+
+  .a4-page {
+    width: 100% !important;
+    min-height: 275mm !important;
+    height: 275mm !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+
+  /* 1페이지 끝난 후 무조건 다음 장으로 분리 */
+  .page-question {
+    page-break-after: always !important;
+    break-after: page !important;
+  }
+
+  /* 2페이지 정답지 */
+  .page-answer {
+    page-break-before: always !important;
+    break-before: page !important;
+  }
+
+  .sheet-header {
+    border-bottom: 2px solid black !important;
+  }
+
+  .info-table th, .info-table td {
+    border: 1px solid black !important;
+    color: black !important;
+  }
+
+  .info-table .th-label {
+    background-color: #f1f5f9 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .problem-card {
+    border-bottom: 1px solid #cbd5e1 !important;
+  }
+
+  .column-divider {
+    border-right: 1px dashed #94a3b8 !important;
+    background: none !important;
+  }
+
+  .ans-text-highlight {
+    color: #dc2626 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}
+
+/* ==========================================================================
+   5. 반응형 (모바일 & 태블릿 화면)
+   ========================================================================== */
+@media (max-width: 820px) {
+  .worksheet-wrapper {
+    overflow-x: auto;
+    width: 100%;
+    align-items: flex-start;
+  }
+  
+  .a4-page {
+    transform-origin: top left;
+    margin-bottom: 1rem;
+  }
+}

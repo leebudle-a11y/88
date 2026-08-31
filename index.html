@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>학습지 만들어 킹 👑 - 교사용 수학 연산 학습지 생성기</title>
+  <!-- Google Fonts & Pretendard -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dongle:wght@400;700&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- 비인쇄 영역: 웹 제어 패널 -->
+  <header class="app-header no-print">
+    <div class="header-container">
+      <div class="logo-area">
+        <span class="logo-icon">👑</span>
+        <div>
+          <h1 class="logo-title">학습지 만들어 킹</h1>
+          <p class="logo-desc">선생님을 위한 귀엽고 빠른 A4 수학 연산 학습지 생성기</p>
+        </div>
+      </div>
+      <div class="header-badge">
+        <span>✨ A4 20문제 (2열 10행) + 정답지 자동 생성</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-container">
+    <!-- 입력 및 컨트롤 패널 (비인쇄) -->
+    <section class="control-panel no-print">
+      <!-- 대화형 마스코트 안내 -->
+      <div class="assistant-card">
+        <div class="assistant-avatar">👑✏️</div>
+        <div class="assistant-content">
+          <div class="bubble-triangle"></div>
+          <div class="assistant-bubble" id="assistantBubble">
+            선생님, 어떤 수학 문제를 만들까요? 예시 수식을 적어주시면 맞춤형 20문제를 뚝딱 만들어 드려요! 😊
+          </div>
+        </div>
+      </div>
+
+      <!-- 수식 입력 및 생성 폼 -->
+      <div class="generator-box">
+        <div class="input-row">
+          <div class="input-group">
+            <label for="formulaInput">📝 수식 예시 입력</label>
+            <div class="input-wrapper">
+              <input
+                type="text"
+                id="formulaInput"
+                placeholder="예: 1+2, 34*3, 54-18, 48/6 등"
+                value="34*3"
+                autocomplete="off"
+              />
+              <button id="btnGenerate" class="btn-primary">
+                <span>🪄 문제지 뚝딱 만들기</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 퀵 프리셋 버튼들 -->
+        <div class="preset-section">
+          <span class="preset-title">💡 자주 쓰는 퀵 예시 :</span>
+          <div class="preset-tags">
+            <button class="preset-btn" data-formula="1+2">1 + 2 (한자리+한자리)</button>
+            <button class="preset-btn" data-formula="25+18">25 + 18 (두자리+두자리)</button>
+            <button class="preset-btn" data-formula="54-27">54 - 27 (두자리-두자리)</button>
+            <button class="preset-btn" data-formula="7*8">7 × 8 (구구단)</button>
+            <button class="preset-btn active" data-formula="34*3">34 × 3 (두자리×한자리)</button>
+            <button class="preset-btn" data-formula="24*15">24 × 15 (두자리×두자리)</button>
+            <button class="preset-btn" data-formula="48/6">48 ÷ 6 (구구단 나눗셈)</button>
+            <button class="preset-btn" data-formula="125/5">125 ÷ 5 (세자리÷한자리)</button>
+          </div>
+        </div>
+
+        <!-- 추가 세부 설정 (접이식/간단) -->
+        <div class="settings-bar">
+          <div class="setting-item">
+            <label for="wsTitleInput">🏷️ 학습지 제목:</label>
+            <input type="text" id="wsTitleInput" value="수학 연산 쑥쑥 학습지" />
+          </div>
+          <div class="setting-item">
+            <label for="wsDateInput">📅 날짜 표시:</label>
+            <input type="text" id="wsDateInput" value="202 년   월   일" />
+          </div>
+        </div>
+      </div>
+
+      <!-- 액션 버튼 툴바 -->
+      <div class="action-toolbar">
+        <button id="btnPrint" class="btn-action btn-print">
+          <span class="action-icon">🖨️</span>
+          <div>
+            <strong>A4 문제지 + 정답지 인쇄하기</strong>
+            <small>첫 장은 문제지, 둘째 장은 정답지 (A4 2장)</small>
+          </div>
+        </button>
+        <button id="btnRegenerate" class="btn-action btn-secondary">
+          <span class="action-icon">🔄</span>
+          <span>새 문제로 다시 뽑기</span>
+        </button>
+        <button id="btnToggleAnswer" class="btn-action btn-toggle">
+          <span class="action-icon">👁️</span>
+          <span id="toggleAnswerText">정답지 미리보기</span>
+        </button>
+      </div>
+
+      <!-- 인쇄 팁 안내 -->
+      <div class="print-guide-box">
+        <p>💡 <strong>인쇄 꿀팁:</strong> 인쇄 창에서 <strong>[여백: 기본 또는 없음]</strong>, <strong>[배경 그래픽: 체크]</strong>를 선택하시면 가장 예쁘게 출력됩니다!</p>
+      </div>
+    </section>
+
+    <!-- 인쇄용 A4 워크시트 영역 -->
+    <div class="worksheet-wrapper" id="worksheetWrapper">
+      <!-- ================= PAGE 1 : 학생용 문제지 ================= -->
+      <section class="a4-page page-question" id="pageQuestion">
+        <!-- 1페이지 헤더 -->
+        <header class="sheet-header">
+          <div class="sheet-title-box">
+            <span class="sheet-badge">수학 연산 킹 👑</span>
+            <h2 class="sheet-title" id="displayWsTitle">수학 연산 쑥쑥 학습지</h2>
+          </div>
+          
+          <div class="sheet-info-table">
+            <table class="info-table">
+              <tr>
+                <th class="th-label">날 짜</th>
+                <td class="td-val" id="displayDate">202 년   월   일</td>
+                <th class="th-label">점 수</th>
+                <td class="td-val score-cell" rowspan="2">
+                  <span class="score-line">/ 20</span>
+                </td>
+              </tr>
+              <tr>
+                <th class="th-label">학년/반</th>
+                <td class="td-val">학년 &nbsp;&nbsp;&nbsp;&nbsp;반</td>
+                <th class="th-label">이 름</th>
+                <!-- 이름 적는 빈칸이 아래 2행째에 연결 -->
+              </tr>
+            </table>
+          </div>
+        </header>
+
+        <!-- 20문제 2열 10행 그리드 -->
+        <div class="problems-grid">
+          <!-- 왼쪽 열: 1번 ~ 10번 -->
+          <div class="problem-column col-left" id="colLeftQuestion">
+            <!-- JS 동적 생성 -->
+          </div>
+          
+          <!-- 중간 구분선 -->
+          <div class="column-divider"></div>
+
+          <!-- 오른쪽 열: 11번 ~ 20번 -->
+          <div class="problem-column col-right" id="colRightQuestion">
+            <!-- JS 동적 생성 -->
+          </div>
+        </div>
+
+        <!-- 1페이지 푸터 -->
+        <footer class="sheet-footer">
+          <span class="footer-encourage">✨ 차근차근 정확하게 계산해 보세요! 화이팅! ✏️</span>
+          <span class="footer-page">- 1 / 2 -</span>
+        </footer>
+      </section>
+
+      <!-- ================= PAGE 2 : 교사용 정답지 ================= -->
+      <section class="a4-page page-answer" id="pageAnswer">
+        <!-- 2페이지 헤더 -->
+        <header class="sheet-header answer-header">
+          <div class="sheet-title-box">
+            <span class="sheet-badge answer-badge">교사용 정답 및 해설지 📝</span>
+            <h2 class="sheet-title" id="displayWsTitleAns">수학 연산 쑥쑥 학습지 [정답]</h2>
+          </div>
+          
+          <div class="answer-summary-box">
+            <span class="ans-meta" id="displayAnsMeta">두 자리 수 × 한 자리 수 (총 20문제)</span>
+            <span class="ans-date" id="displayDateAns">정답 확인용</span>
+          </div>
+        </header>
+
+        <!-- 20문제 2열 10행 정답 그리드 -->
+        <div class="problems-grid answer-grid">
+          <!-- 왼쪽 열: 1번 ~ 10번 정답 -->
+          <div class="problem-column col-left" id="colLeftAnswer">
+            <!-- JS 동적 생성 -->
+          </div>
+          
+          <!-- 중간 구분선 -->
+          <div class="column-divider"></div>
+
+          <!-- 오른쪽 열: 11번 ~ 20번 정답 -->
+          <div class="problem-column col-right" id="colRightAnswer">
+            <!-- JS 동적 생성 -->
+          </div>
+        </div>
+
+        <!-- 2페이지 푸터 -->
+        <footer class="sheet-footer">
+          <span class="footer-encourage">👑 학습지 만들어 킹 | 교사용 정답지</span>
+          <span class="footer-page">- 2 / 2 -</span>
+        </footer>
+      </section>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
